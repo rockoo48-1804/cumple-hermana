@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi hermana 💖</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* NOMBRE ANIMADO */
+.nombre {
+    font-size: 40px;
+    color: white;
+    margin-top: 20px;
+    animation: latido 1s infinite;
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* BOTONES */
+button {
+    padding: 15px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #ff6f91;
+    color: white;
+    cursor: pointer;
+}
+
+/* CARTA */
+.carta {
+    width: 300px;
+    height: 200px;
+    background: white;
+    margin: 20px auto;
+    border-radius: 10px;
+    position: relative;
+    transform: rotateX(90deg);
+    transform-origin: top;
+    transition: 0.8s;
+    padding: 20px;
+    display: none;
+}
+
+.carta.abierta {
+    transform: rotateX(0deg);
+}
+
+/* FOTO */
+#foto {
+    width: 250px;
+    border-radius: 15px;
+    display: none;
+}
+
+/* CHEEMS */
+.cheems {
+    position: fixed;
+    width: 70px;
+    top: -100px;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    0% { transform: translateY(-100px); }
+    100% { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="nombre">💖 FELIZ CUMPLEAÑOS HERMANA CHOOMS 💖</div>
+
+<button onclick="abrirCarta(1)">LO QUE ERES PARA MI</button>
+<button onclick="abrirCarta(2)">NUNCA ME IRÉ DE TU LADO</button>
+<button onclick="abrirCarta(3)">FELIZ CUMPLEAÑOS</button>
+
+<div id="carta" class="carta"></div>
+<img id="foto" src="https://superbwishes.com/wp-content/uploads/2023/04/Feliz-Cumpleanos-Hermana-GIF-4.gif">
+
+<script>
+
+// CARTA
+function abrirCarta(tipo) {
+    let carta = document.getElementById("carta");
+    let foto = document.getElementById("foto");
+
+    carta.style.display = "block";
+    carta.classList.add("abierta");
+    foto.style.display = "none";
+
+    if (tipo === 1) {
+        carta.innerHTML = "💖 Hermana, eres mi apoyo, mi alegría y una de las personas más importantes en mi vida. Te amo muchísimo 💖";
+    }
+
+    if (tipo === 2) {
+        carta.innerHTML = "🤝 Pase lo que pase, nunca me iré de tu lado. Siempre estaré contigo para apoyarte en todo 💖";
+    }
+
+    if (tipo === 3) {
+        carta.innerHTML = "🎂 Feliz cumpleaños hermana hermosa 💖 Que todos tus sueños se cumplan 🎉";
+        foto.style.display = "block";
+        lanzarConfeti();
+    }
+}
+
+// CONFETI
+function lanzarConfeti() {
+    let end = Date.now() + 3000;
+
+    (function frame() {
+        confetti({
+            particleCount: 6,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+}
+
+// CHEEMS
+function crearCheems() {
+    for (let i = 0; i < 6; i++) {
+        let img = document.createElement("img");
+        img.src = "https://www.gastrolabweb.com/u/fotografias/m/2023/1/11/f768x1-40684_40811_79.jpg";
+        img.className = "cheems";
+        img.style.left = Math.random() * 100 + "vw";
+        img.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+        img.onclick = () => alert("🐶🎉 JAJA");
+
+        document.body.appendChild(img);
+    }
+}
+
+crearCheems();
+
+</script>
+
+</body>
+</html>
